@@ -1,0 +1,13 @@
+{
+  "componentsDir": "src/components",
+  "componentsExclude": [
+    "src/components/ui"
+  ],
+  "themeCssPath": "src/index.css",
+  "iterationsDir": "src/playground/iterations",
+  "alias": {
+    "token": "@",
+    "target": "src"
+  },
+  "mountPath": "/__playground"
+}
