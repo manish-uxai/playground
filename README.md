@@ -30,6 +30,26 @@ npm run dev
 
 Open the app in your browser (served at the Vite dev URL). The playground middleware mounts at `/__playground` by default.
 
+## Install into another project
+
+Install the skill, then ask your agent to run it:
+
+```bash
+npx skills add manish-uxai/playground@design-playground
+```
+
+The agent copies the engine, registers the Vite plugin, detects your project layout, writes `playground.config.json`, installs dependencies, and gitignores the iterations directory. Start your dev server when it finishes.
+
+### Manual install
+
+If you prefer to do it yourself:
+
+1. Copy `src/playground/` into your project's `src/`.
+2. Add `designPlayground()` to `vite.config.ts`.
+3. Run `node src/playground/cli/init.mjs init`.
+4. Install the dependencies listed in this repo's `package.json`.
+5. Start your dev server.
+
 ## Using the playground
 
 1. **Drag** a component from the sidebar onto the canvas.
@@ -39,38 +59,6 @@ Open the app in your browser (served at the Vite dev URL). The playground middle
 5. **Publish** — writes the chosen iteration back to the original component file and clears scratch iterations for that frame.
 
 Model and provider settings live in the sidebar footer.
-
-## Install into another project
-
-The engine lives in `src/playground/` and is designed to be copied or installed into an existing host project.
-
-### Clone mode
-
-1. Copy `src/playground/` into your project's `src/`.
-2. Register the Vite plugin in `vite.config.ts`:
-
-```ts
-import { designPlayground } from './src/playground/server/plugin';
-
-export default defineConfig({
-  plugins: [/* ... */, designPlayground()],
-});
-```
-
-3. Run detection to write config:
-
-```bash
-npm run playground:init
-# or: node src/playground/cli/init.mjs init
-```
-
-4. Install playground dependencies (see `package.json` in this repo).
-5. Add the iterations directory to `.gitignore` (init does this automatically).
-6. Start your dev server.
-
-### Skill mode
-
-Use `src/playground/SKILL.md` as an agent install skill. Point your agent at it to perform the full install automatically — same end state as clone mode.
 
 ## Configuration
 
@@ -109,13 +97,6 @@ src/
     iterations/        # agent scratch output (gitignored)
     playground.config.json
 ```
-
-## Internal docs
-
-These are build and packaging specs for contributors and agents — not end-user documentation:
-
-- [`prd.md`](./prd.md) — original build specification
-- [`protable.md`](./protable.md) — portability and install packaging spec
 
 ## License
 
